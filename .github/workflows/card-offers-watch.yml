@@ -1,0 +1,28 @@
+name: Card Offers Watch
+
+on:
+  schedule:
+    # 9am ET (EDT = UTC-4), runs every Monday. Shifts to 10am ET in winter (EST = UTC-5).
+    - cron: '0 13 * * 1'
+  workflow_dispatch:
+
+jobs:
+  send-card-offers-email:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install dependencies
+        run: pip install anthropic
+
+      - name: Run card offers email script
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          GMAIL_ADDRESS: vivekgurusamy@gmail.com
+          GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
+        run: python scripts/card_offers_email.py
