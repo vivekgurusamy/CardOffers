@@ -2,8 +2,8 @@ name: Card Offers Watch
 
 on:
   schedule:
-    # 9am ET (EDT = UTC-4), runs every Monday. Shifts to 10am ET in winter (EST = UTC-5).
-    - cron: '0 13 * * 1'
+    # 10am ET (EDT = UTC-4), runs every Saturday. Shifts to 11am ET in winter (EST = UTC-5).
+    - cron: '0 14 * * 6'
   workflow_dispatch:
 
 jobs:

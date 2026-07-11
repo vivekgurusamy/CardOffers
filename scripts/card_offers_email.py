@@ -16,6 +16,11 @@ CARDS = [
     "American Express Gold Delta SkyMiles",
 ]
 
+RECIPIENTS = [
+    "vivekgurusamy@gmail.com",
+    "m.saumya@gmail.com",
+]
+
 PROMPT = textwrap.dedent(f"""\
     You are a personal finance assistant. Search the web and find specific, currently active
     money-saving offers for the following credit cards:
@@ -125,7 +130,7 @@ def build_html(body_text: str, report_date: str) -> str:
 <h1>Card Offers Watch — {report_date}</h1>
 {body_html}
 <div class="footer">
-  Generated automatically every Monday at 9 am ET via GitHub Actions + Claude.
+  Generated automatically every Saturday at 10 am ET via GitHub Actions + Claude.
 </div>
 </body>
 </html>"""
@@ -138,12 +143,12 @@ def send_email(subject: str, html_body: str) -> None:
     msg = MIMEMultipart("alternative")
     msg["Subject"] = subject
     msg["From"] = gmail_address
-    msg["To"] = gmail_address
+    msg["To"] = ", ".join(RECIPIENTS)
     msg.attach(MIMEText(html_body, "html"))
 
     with smtplib.SMTP_SSL("smtp.gmail.com", 465) as server:
         server.login(gmail_address, app_password)
-        server.sendmail(gmail_address, gmail_address, msg.as_string())
+        server.sendmail(gmail_address, RECIPIENTS, msg.as_string())
 
 
 def main() -> None:
