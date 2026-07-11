@@ -17,20 +17,29 @@ CARDS = [
 ]
 
 PROMPT = textwrap.dedent(f"""\
-    You are a personal finance assistant. Search the web and find current card-linked offers,
-    limited-time bonuses, and shopping/dining portal promotions for the following credit cards:
+    You are a personal finance assistant. Search the web and find specific, currently active
+    money-saving offers for the following credit cards:
 
     {chr(10).join(f"- {c}" for c in CARDS)}
 
-    For each card, report:
-    1. Any active card-linked offers (Amex Offers, Chase Offers, or equivalent) with merchant names,
-       discount amounts, and expiration dates where available.
-    2. Any elevated welcome bonuses or referral bonuses currently running.
-    3. Any notable shopping portal, dining portal, or travel portal bonus rates active right now.
-    4. Any upcoming deadlines or expiring perks worth noting in the next 30 days.
+    I want ONLY concrete offers where I can save real dollars on real purchases — named merchants,
+    specific dollar amounts or percentages off, and expiration dates. Examples of what I want:
+    - "Chase Sapphire Reserve: $85 credit toward TSA PreCheck or Global Entry renewal, expires [date]"
+    - "Chase Offers: 10% back (up to $X) at [specific merchant], expires [date]"
+    - "Amex Offer: $X statement credit after spending $Y at [specific merchant], expires [date]"
+    - "Delta SkyMiles Amex: $X off [specific purchase type] through [date]"
 
-    Be specific with dollar amounts, percentages, and dates. If information is unavailable or
-    uncertain, say so rather than guessing. Use bullet points for readability.
+    Do NOT include:
+    - Welcome bonuses or sign-up offers
+    - Standard earn rates (e.g., "earn 3x on dining") — these are permanent, not offers
+    - Referral bonuses
+    - Generic portal multipliers that are always available
+
+    For each card, search for what specific limited-time offers, statement credits, or card benefits
+    are currently active or expiring soon. Be specific — name the merchant, the exact saving, and
+    the expiration date. If you can't find a specific active offer for a card, say so clearly rather
+    than filling space with generic information.
+
     Today's date is {date.today().strftime("%B %d, %Y")}.
 """)
 
